@@ -19,7 +19,7 @@ The script is organized into 10 numbered sections, each corresponding to a step 
 | Section | Content | Key models | Figure(s) |
 |---|---|---|---|
 | 0 | Setup: load packages, set plot theme | — | — |
-| 1 | Load session, cortisol, EMA, fMRI-summary, and Yeo-network data | — | — |
+| 1 | Load session, EMA, fMRI-summary, and Yeo-network data | — | — |
 | 2 | Merge datasets and compute centered covariates (age, BMI, OC use, mood, task stress) | — | — |
 | 3 | Manipulation check: heart rate across resting/control/stress conditions | `LME1` + post hoc | Figure 2a |
 | 4 | Manipulation check: subjective stress across timepoints | `LME2` + post hoc | Figure 2b |
