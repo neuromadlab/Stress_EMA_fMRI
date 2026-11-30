@@ -28,7 +28,7 @@ The script is organized into 10 numbered sections, each corresponding to a step 
 | 7 | EMA stress (mean/SD) vs. BOLD activation and deactivation, incl. per-network regressions | `LM5`–`LM8`, `EMA_results` | Figure 5b, 5c |
 | 8 | EMA stress vs. stress-induced vmPFC functional connectivity, by Yeo network | `FC_main_effects`, `FC_EMA_results` | Figure 6c, 6d |
 | 9 | Sensitivity analysis: EMA stress (mean, SD) by oral contraceptive (OC) group | `LM9`, `LM10` | — |
-| 10 | Supplementary analyses: cortisol associations, EMA descriptives and example trajectories, bilateral caudate response | 5 `cor.test()`s, — | Figure S1, S2a–c, S3 |
+| 10 | Supplementary analyses: Individual HR trajectories, cortisol associations, EMA descriptives and example trajectories, bilateral caudate response | 5 `cor.test()`s, — | Figure S1, S2a–c, S3 |
 
 All linear (`lm`) and mixed-effects (`lmer`) models, correlations, and plot aesthetics are unchanged from the original analysis; the script has only been reorganized, commented, and consistently renamed (`LME1`–`LME4`, `LM1`–`LM10`) for readability.
 
@@ -43,7 +43,6 @@ All linear (`lm`) and mixed-effects (`lmer`) models, correlations, and plot aest
 The script expects the following input files in the working directory:
 
 - `stress_EMA_S1.xlsx` — session-level data (demographics, MIST heart rate and stress ratings, mean/SD of EMA stress)
-- `cortisol_S0.xlsx` — fasting cortisol from the screening session
 - `EMA_S1.xlsx` — raw EMA responses (momentary stress, mood items)
 - `fMRI.xlsx` — participant-level mean activation/deactivation from the consensus masks
 - `extracted_estimates_stress_control_HOEx.csv` — Harvard-Oxford extended atlas ROI estimates from the stress vs. control contrast (from SPM)
