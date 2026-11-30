@@ -2,7 +2,7 @@
 
 Code accompanying the manuscript:
 
-> Kördel, M., Kühnel, A., Kimmig, A.-C. S., Beinbauer, S., Kogler, L., Sundström-Poromaa, I., Henes, M., & Kroemer, N. B. *Stronger brain responses to acute stress reflect greater everyday stress variability.*
+> Kördel, M., Kühnel, A., Kimmig, A.-C. S., Beinbauer, S., Kogler, L., Sundström-Poromaa, I., Henes, M., & Kroemer, N. B. *Stronger brain responses to acute stress reflect greater everyday stress variability.* https://doi.org/10.64898/2026.08.26.747278
 
 This repository contains the analysis code used to combine the Montreal Imaging Stress Task (MIST) with three months of ecological momentary assessment (EMA) in 67 healthy women, relating acute stress-induced brain activation and vmPFC connectivity to average and variability of everyday stress.
 
