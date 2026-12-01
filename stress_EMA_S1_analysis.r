@@ -198,9 +198,9 @@ compliance %>%
 
 
 # ======================================================================
-# 4. Manipulation check: subjective stress across timepoints (Figure 2a)
+# 4.1 Manipulation check: subjective stress across timepoints (Figure 2a)
 # ======================================================================
-
+# Create a long format of the subjective stress data
 data_long_subj <- data %>%
   mutate(ID = row_number()) %>%
   pivot_longer(
@@ -219,6 +219,7 @@ data_long_subj <- data %>%
   )) %>%
   mutate(Time = factor(Time, levels = c("-65", "0", "25", "45", "60", "90")))
 
+# Calculate mean, SD, and SE of subjective stress ratings for each timepoint
 grouped_subj <- data_long_subj %>%
   group_by(Time) %>%
   dplyr::summarize(
@@ -272,13 +273,29 @@ fig2a_subj <- ggplot(grouped_subj, aes(x = Time)) +
     axis.line = element_line(colour = "black"),
     axis.ticks = element_line(colour = "black"),
     legend.position = "",
-  #  plot.margin = margin(15, 20, 10, 15)
   )
+# ======================================================================
+# 4.2 Task-induced stress ratings: correlations
+# ======================================================================
+
+# SD across the six subjective stress ratings per participant
+stress_cols <- paste0("stress_t", 1:6)
+data$taskStress_SD <- apply(data[, stress_cols], 1, sd, na.rm = TRUE)
+
+# correlation with the acute stress increase (post minus pre MIST)
+cor.test(data$taskStress_SD, data$taskStress)
+
+# mean across the six subjective stress ratings per participant
+stress_cols <- paste0("stress_t", 1:6)
+data$taskStress_mean <- rowMeans(data[, stress_cols], na.rm = TRUE)
+
+# correlations with the task-induced stress increase
+cor.test(data$taskStress_mean, data$taskStress)
 
 # ======================================================================
-# 4. Manipulation check: heart rate across conditions (Figure 2b)
+# 4.3 Manipulation check: heart rate across conditions (Figure 2b)
 # ======================================================================
-
+# Heart rate variables
 hr_vars <- c(
   "C1_HR", "S1_HR", "C2_HR", "S2_HR", "C3_HR", "S3_HR",
   "C4_HR", "S4_HR", "C5_HR", "S5_HR", "C6_HR", "S6_HR"
@@ -345,8 +362,10 @@ fig2b_hr <- ggplot(hr_summary, aes(x = order, y = mean_HR)) +
     axis.ticks   = element_line(colour = "black"),
     plot.title   = element_text(size = 13.0, hjust = 0.5)
   )
+
 figure2ab <- plot_grid(fig2a_subj, fig2b_hr, labels = c("a", "b"), label_size = 12,
                        ncol = 2, rel_widths = c(1.11, 1.15), align = "h")
+
 ggsave("Figure 2ab.png", plot = figure2ab, height = 4.5, width = 8.5, units = "in", dpi = 300, bg = "white")
 
 # ---- Model: HR ~ Condition x Block -----------------------------------------
