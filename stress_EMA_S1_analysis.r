@@ -41,7 +41,6 @@ highlight_colour <- "#0072B2"
 # ======================================================================
 # 1. Load data (change path to /Data)
 # ======================================================================
-
 data   <- read_excel("stress_EMA_S1.xlsx")            # main session-level data
 dEMA   <- read_excel("EMA_S1.xlsx")                    # raw EMA data
 dfMRI  <- read_excel("fMRI.xlsx")                      # mean activation / deactivation (consensus masks)
@@ -70,7 +69,6 @@ FC_net <- read_csv("FC_stress_control_subject_Yeo_means.csv")
 ## -- 2.1 Main session-level data (`data`) -----------------------------
 data$cBMI        <- data$BMI - mean(data$BMI, na.rm = TRUE)
 data$cAge        <- data$age_s1 - mean(data$age_s1, na.rm = TRUE)
-data$cTaskStress <- data$taskStress - mean(data$taskStress, na.rm = TRUE)
 data$cOC_use     <- ifelse(data$OC_use == "1", 0.5, -0.5)   # effect-coded (0.5 = use, -0.5 = no use)
 
 
@@ -104,12 +102,9 @@ dEMA$taskStress <- dEMA$stress_t3 - dEMA$stress_t2
 dEMA$cBMI        <- dEMA$BMI - mean(dEMA$BMI, na.rm = TRUE)
 dEMA$cAge        <- dEMA$age_s1 - mean(dEMA$age_s1, na.rm = TRUE)
 dEMA$cMoodState  <- dEMA$MoodState - mean(dEMA$MoodState, na.rm = TRUE)
-dEMA$cSatisfied  <- dEMA$satisfied / 10 - mean(dEMA$satisfied / 10, na.rm = TRUE)
-dEMA$cDepressed  <- dEMA$depressed / 10 - mean(dEMA$depressed / 10, na.rm = TRUE)
-dEMA$cTaskStress <- dEMA$taskStress - mean(dEMA$taskStress, na.rm = TRUE)
 dEMA$cOC_use     <- dEMA$OC_use - 0.5   # effect-coded
 
-# add OC_group and Corol to dEMA for later analyses
+# add OC_group and Cortisol to dEMA for later analyses
 dEMA <- dEMA %>%
   left_join(data %>% select(ID, cortisol, OC_group), by = "ID")
 
@@ -240,16 +235,14 @@ emmeans_subj$contrasts
 fig2a_subj <- ggplot(grouped_subj, aes(x = Time)) +
   geom_line(data = data_long_subj, aes(x = Time, y = StressRating, group = ID), colour = "grey60", linewidth = 0.35, alpha = 0.25
   ) +
- # geom_point(data = data_long_subj, aes(x = Time, y = StressRating), colour = "grey60", size = 0.7, alpha = 0.25
-#  ) +
   annotate("rect", xmin = "0", xmax = "25", ymin = -Inf, ymax = Inf, fill = "grey90", alpha = 0.6) +
   geom_line(aes(y = mean_StressRating, group = 1), linewidth = 0.9, color = "black") +
   geom_errorbar(
     aes(y = mean_StressRating,
-        ymin = mean_StressRating - 1.96 * se_StressRating,
-        ymax = mean_StressRating + 1.96 * se_StressRating),
+        ymin = mean_StressRating - se_StressRating,
+        ymax = mean_StressRating + se_StressRating),
     width = 0.14, color = "black", linewidth = 0.7
-  ) +
+  )+
   geom_point(aes(y = mean_StressRating), size = 1.5, color = "black", shape = 16) +
   annotate("text", x = 2.5, y = 10, label = "MIST", size = 4, fontface = "bold", colour = "black") +
   annotate("segment", x = "0", xend = "25", y = 9.0, yend = 9.0, linewidth = 0.5, color = "black") +
@@ -286,7 +279,6 @@ data$taskStress_SD <- apply(data[, stress_cols], 1, sd, na.rm = TRUE)
 cor.test(data$taskStress_SD, data$taskStress)
 
 # mean across the six subjective stress ratings per participant
-stress_cols <- paste0("stress_t", 1:6)
 data$taskStress_mean <- rowMeans(data[, stress_cols], na.rm = TRUE)
 
 # correlations with the task-induced stress increase
@@ -558,9 +550,9 @@ participant_A <- fig4a("065", 8, 2.0, 0.47)
 participant_B <- fig4a("005", 6, 1.9, 0.75)
 participant_C <- fig4a("033", 9, 3.6, 0.69)
 
-ggsave("participant_A.png", plot = participant_007, height = 4, width = 4, units = "in", dpi = 600, bg = "white")
-ggsave("participant_B.png", plot = participant_016, height = 4, width = 4, units = "in", dpi = 600, bg = "white")
-ggsave("participant_C.png", plot = participant_040, height = 4, width = 4, units = "in", dpi = 600, bg = "white")
+ggsave("participant_A.png", plot = participant_A, height = 4, width = 4, units = "in", dpi = 600, bg = "white")
+ggsave("participant_B.png", plot = participant_B, height = 4, width = 4, units = "in", dpi = 600, bg = "white")
+ggsave("participant_C.png", plot = participant_C, height = 4, width = 4, units = "in", dpi = 600, bg = "white")
 
 ## -- 6.2 Figure 4b: higher task-induced stress -> lower EMA stress -------
 LME3 <- lmer(stress_moment ~ taskStress + cMoodState + cBMI + cAge + cOC_use 
@@ -889,18 +881,19 @@ ggsave("Figure_S1.png", plot = figS1, height = 4.7, width = 6.5, units = "in", d
 # ======================================================================
 # Cortisol associations (Figure S2)
 # ======================================================================
+# same HR sample as in the LME and Figure 2b (<= 6 of 12 blocks missing)
+data_hr <- data %>%
+  filter(rowSums(is.na(pick(all_of(hr_vars)))) <= 6)
 
 # Higher fasting cortisol is associated with higher mean HR during the task
-cor.test(data$cortisol, data$HR_MIST_mean)
-
-cor.test(data$cortisol, data$HR_MIST_mean) # significant
-cor.test(data$cortisol, data$HR_resting_state) # not significant
-cor.test(data$cortisol, data$taskStress) # not significant
-cor.test(data$cortisol, data$sd_stress_moment) # not significant
-cor.test(data$cortisol, data$mean_stress_moment) # not significant
+cor.test(data_hr$cortisol, data_hr$HR_MIST_mean) # significant
+cor.test(data_hr$cortisol, data_hr$HR_resting_state) # not significant
+cor.test(data_hr$cortisol, data_hr$taskStress) # not significant
+cor.test(data_hr$cortisol, data_hr$sd_stress_moment) # not significant
+cor.test(data_hr$cortisol, data_hr$mean_stress_moment) # not significant
 
 
-figS2 <- ggplot(data, aes(x = HR_MIST_mean, y = cortisol)) +
+figS2 <- ggplot(data_hr, aes(x = HR_MIST_mean, y = cortisol)) +
   geom_jitter(width = 0.15, size = 2, alpha = 0.4, shape = 16) +
   geom_smooth(method = "lm", se = TRUE, colour = highlight_colour, alpha = 0.25) +
   scale_x_continuous(breaks = seq(50, 150, by = 25), limits = c(50, 150), expand = c(0.07, 0)) +
