@@ -563,13 +563,13 @@ fig4a <- function(pid, task_score, sd_value, mean_activation) {
 }
 
 # ID, task stress score, EMA SD, mean brain activation (consensus mask)
-participant_007 <- fig4a("065", 8, 2.0, 0.47)
-participant_016 <- fig4a("005", 6, 1.9, 0.75)
-participant_040 <- fig4a("033", 9, 3.6, 0.69)
+participant_A <- fig4a("065", 8, 2.0, 0.47)
+participant_B <- fig4a("005", 6, 1.9, 0.75)
+participant_C <- fig4a("033", 9, 3.6, 0.69)
 
-ggsave("participant_007.png", plot = participant_007, height = 4, width = 4, units = "in", dpi = 600, bg = "white")
-ggsave("participant_016.png", plot = participant_016, height = 4, width = 4, units = "in", dpi = 600, bg = "white")
-ggsave("participant_040.png", plot = participant_040, height = 4, width = 4, units = "in", dpi = 600, bg = "white")
+ggsave("participant_A.png", plot = participant_007, height = 4, width = 4, units = "in", dpi = 600, bg = "white")
+ggsave("participant_B.png", plot = participant_016, height = 4, width = 4, units = "in", dpi = 600, bg = "white")
+ggsave("participant_C.png", plot = participant_040, height = 4, width = 4, units = "in", dpi = 600, bg = "white")
 
 ## -- 6.2 Figure 4b: higher task-induced stress -> lower EMA stress -------
 LME3 <- lmer(stress_moment ~ taskStress + cMoodState + cBMI + cAge + cOC_use 
