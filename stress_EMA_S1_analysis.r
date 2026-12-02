@@ -327,15 +327,6 @@ hr_summary <- hr_long %>%
 # Figure 2b - Plot HR across the task
 fig2b_hr <- ggplot(hr_summary, aes(x = order, y = mean_HR)) +
   geom_vline(xintercept = c(4.5, 8.5, 12.5), linetype = "dashed", color = "grey60") +
-  # individual participant data points
-  geom_point(
-    data = hr_long, aes(x = order, y = HR, shape = condition),
-    inherit.aes = FALSE, colour = "grey60", size = 1, alpha = 0.35,
-    position = position_jitter(width = 0.15, height = 0, seed = 1),
-    show.legend = FALSE, na.rm = TRUE
-  ) +
-  annotate("text", x = c(2.5, 6.5, 10.5), y = Inf,
-           label = c("Run 1", "Run 2", "Run 3"), vjust = 1.5, size = 4, fontface = "bold") +
   # group means
   geom_line() +
   geom_point(aes(shape = condition), size = 2.5) +
