@@ -273,7 +273,7 @@ fig2a_subj <- ggplot(grouped_subj, aes(x = Time)) +
     axis.line = element_line(colour = "black"),
     axis.ticks = element_line(colour = "black"),
     legend.position = "",
-  )
+   )
 # ======================================================================
 # 4.2 Task-induced stress ratings: correlations
 # ======================================================================
@@ -295,7 +295,7 @@ cor.test(data$taskStress_mean, data$taskStress)
 # ======================================================================
 # 4.3 Manipulation check: heart rate across conditions (Figure 2b)
 # ======================================================================
-# Heart rate variables
+# Heart Rate Variables
 hr_vars <- c(
   "C1_HR", "S1_HR", "C2_HR", "S2_HR", "C3_HR", "S3_HR",
   "C4_HR", "S4_HR", "C5_HR", "S5_HR", "C6_HR", "S6_HR"
@@ -362,10 +362,8 @@ fig2b_hr <- ggplot(hr_summary, aes(x = order, y = mean_HR)) +
     axis.ticks   = element_line(colour = "black"),
     plot.title   = element_text(size = 13.0, hjust = 0.5)
   )
-
 figure2ab <- plot_grid(fig2a_subj, fig2b_hr, labels = c("a", "b"), label_size = 12,
                        ncol = 2, rel_widths = c(1.11, 1.15), align = "h")
-
 ggsave("Figure 2ab.png", plot = figure2ab, height = 4.5, width = 8.5, units = "in", dpi = 300, bg = "white")
 
 # ---- Model: HR ~ Condition x Block -----------------------------------------
@@ -565,9 +563,9 @@ fig4a <- function(pid, task_score, sd_value, mean_activation) {
 }
 
 # ID, task stress score, EMA SD, mean brain activation (consensus mask)
-participant_007 <- fig4a("007", 8, 2.0, 0.47)
-participant_016 <- fig4a("016", 6, 1.9, 0.75)
-participant_040 <- fig4a("040", 9, 3.6, 0.69)
+participant_007 <- fig4a("065", 8, 2.0, 0.47)
+participant_016 <- fig4a("005", 6, 1.9, 0.75)
+participant_040 <- fig4a("033", 9, 3.6, 0.69)
 
 ggsave("participant_007.png", plot = participant_007, height = 4, width = 4, units = "in", dpi = 600, bg = "white")
 ggsave("participant_016.png", plot = participant_016, height = 4, width = 4, units = "in", dpi = 600, bg = "white")
@@ -958,7 +956,7 @@ pick_id <- function(target) {
 example_ids <- tibble(
   group = factor(c("Low variability", "Medium variability", "High variability"),
                  levels = c("Low variability", "Medium variability", "High variability")),
-  ID = c("006", "069", "055")
+  ID = c("016", "043", "003")
 ) |>
   left_join(sd_ref, by = "ID") |>
   mutate(facet_label = sprintf("%s\n(SD = %.1f)", group, sd_stress_moment)) |>
@@ -1161,3 +1159,4 @@ table_S5 <- data %>%
   bold_labels()
 
 table_S5
+
