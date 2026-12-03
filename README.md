@@ -45,7 +45,7 @@ install.packages(c("tidyverse", "readxl", "cowplot", "ggridges", "ggdist", "ggef
 
 ## Data availability
 
-The `Data/` folder contains the following input files:
+The repository contains the following input files:
 
 - `stress_EMA_S1.xlsx` — session-level data (demographics, cognitive tests, BDI-II, OC use and OC group, cortisol, MIST heart rate and subjective stress ratings, mean/SD of EMA stress)
 - `EMA_S1.xlsx` — EMA responses (momentary stress, mood items)
