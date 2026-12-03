@@ -9,7 +9,7 @@ This repository contains the R analysis code used to combine the Montreal Imagin
 ## Repository contents
 
 - `stress_EMA_S1_analysis.R` — all statistical analyses and figures produced in **R**: sample description, manipulation checks (subjective stress, heart rate), ROI/network-level BOLD and functional-connectivity analyses, the main models linking task-induced and everyday stress to brain responses, the OC-group sensitivity analysis, and all supplementary analyses (heart rate trajectories, cortisol associations, EMA descriptives, bilateral caudate, OC group characteristics).
-- `Data/` — pseudonymized input data (see [Data availability](#data-availability)).
+- pseudonymized input data (see [Data availability](#data-availability)).
 
 Whole-brain fMRI analyses (first- and second-level GLM, gPPI, leave-one-out consensus masks, cluster-level FWE correction) were performed in SPM12/MATLAB and are not part of the R script. Brain contrast images for the whole-brain and functional-connectivity results are available on [NeuroVault](https://identifiers.org/neurovault.collection:24307).
 
