@@ -167,28 +167,30 @@ data %>%
   )
 
 ## -- EMA Compliance --------------------------------
+# compliance relative to the 30 planned assessments;
 compliance <- dEMA %>%
   group_by(ID) %>%
-  summarise(
-    n_completed = n(),
-    compliance_prop = n_completed / 30,
-    compliance_pct = compliance_prop * 100
+  summarise(n_completed = n(), .groups = "drop") %>%
+  mutate(
+    compliance_prop = pmin(n_completed / 30, 1),
+    compliance_pct  = compliance_prop * 100
   )
 
 compliance %>%
   summarise(
-    n_participants = n(),
-    mean_completed = mean(n_completed),
-    sd_completed = sd(n_completed),
-    median_completed = median(n_completed),
-    min_completed = min(n_completed),
-    max_completed = max(n_completed),
-    mean_compliance = mean(compliance_pct),
-    sd_compliance = sd(compliance_pct),
+    n_participants    = n(),
+    mean_completed    = mean(n_completed),
+    sd_completed      = sd(n_completed),
+    median_completed  = median(n_completed),
+    min_completed     = min(n_completed),
+    max_completed     = max(n_completed),
+    n_above_30        = sum(n_completed > 30),   
+    mean_compliance   = mean(compliance_pct),
+    sd_compliance     = sd(compliance_pct),
     median_compliance = median(compliance_pct),
-    IQR_compliance = IQR(compliance_pct),
-    min_compliance = min(compliance_pct),
-    max_compliance = max(compliance_pct)
+    IQR_compliance    = IQR(compliance_pct),
+    min_compliance    = min(compliance_pct),
+    max_compliance    = max(compliance_pct)
   )
 
 
