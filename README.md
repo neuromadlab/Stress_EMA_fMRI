@@ -56,15 +56,6 @@ The repository contains the following input files:
 - `FC_StressvsControl_Voxel_Yeo_HOe.csv`, `FC_EMAsdpos_Voxel_Yeo_HOe.csv` — voxel-wise t-values assigned to Yeo networks (functional connectivity)
 - `FC_stress_control_subject_Yeo_means.csv` — participant-level mean functional-connectivity contrast per Yeo network
 
-To protect participants' privacy, participant IDs were randomly reassigned and calendar dates (MRI session dates, EMA timestamps) were removed. These changes do not affect any of the reported results.
-
-## Usage
-
-Set the working directory to the `Data/` folder (or adjust the file paths in section 1 of the script) and run:
-
-```r
-source("stress_EMA_S1_analysis.R")
-```
 
 ## Citation
 
